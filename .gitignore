@@ -1,0 +1,19 @@
+# Dependencies & Runtime
+node_modules/
+.env
+*.log
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Local User Calibration & Personal Routing Rules (Never Committed)
+.local/
+rules/*.local.md
+
+# Local Workbench & Maintainer Session Files (Option A)
+.agent/
+.agents/
+GEMINI.md
+PROJECT_MAP.md
+PROJECT_TASKS.md
