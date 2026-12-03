@@ -40,7 +40,7 @@ node scripts/calibrate-history.cjs --last 15
 node scripts/calibrate-history.cjs --since 2026-11-01
 ```
 
-> **Project Status:** Active development — Repository foundation, privacy boundaries, and local history sampler are live; the universal routing engine (`plugin.json`, `rules/AGENTS.md`) and interactive `compass` skill (`skills/compass/SKILL.md`) are landing next.
+> **Project Status:** Active development — Universal routing engine (`plugin.json`, `assets/logo.svg`, `rules/AGENTS.md`), privacy boundaries, and local history sampler (`scripts/calibrate-history.cjs`) are live; the interactive `compass` calibration skill (`skills/compass/SKILL.md`) lands next.
 
 ---
 
@@ -80,7 +80,7 @@ node scripts/calibrate-history.cjs --last 15
 node scripts/calibrate-history.cjs --since 2026-11-01
 ```
 
-> **Status do Projeto:** Em construção ativa — Fundação limpa do repositório, fronteiras de privacidade e amostrador de histórico local concluídos; o motor universal (`plugin.json`, `rules/AGENTS.md`) e a skill interativa (`skills/compass/SKILL.md`) entram nas próximas entregas.
+> **Status do Projeto:** Em construção ativa — Motor universal de roteamento (`plugin.json`, `assets/logo.svg`, `rules/AGENTS.md`), fronteiras de privacidade e amostrador local (`scripts/calibrate-history.cjs`) concluídos; a skill interativa de calibragem (`skills/compass/SKILL.md`) entra na próxima entrega.
 
 ---
 
