@@ -48,7 +48,13 @@ Because the user can invoke this skill from **any** workspace, always resolve `<
    - Propose a compact set of personal rules/overrides tailored to those habits (e.g., pre-code alignment style, task/branch conventions, push confirmation gate, `/compact` threshold, badge integration with the user's global persona).
    - **Ask for user confirmation or adjustments before writing `rules/user_profile.local.md`.**
 5. **Write Profile & Verify:**
-   - Once confirmed, write `<PLUGIN_ROOT>/rules/user_profile.local.md` as **plain Markdown with NO YAML frontmatter** (keep it under ~350 tokens so it stays lightweight in the global rules budget).
+   - Once confirmed, write `<PLUGIN_ROOT>/rules/user_profile.local.md` **starting with a `trigger: always_on` YAML frontmatter block** (required for non-`AGENTS.md` rule files in `rules/` to be injected on Turn 1; keep total length under ~350 tokens):
+     ```markdown
+     ---
+     trigger: always_on
+     description: Personal calibrated routing profile for Vity Compass.
+     ---
+     ```
    - Confirm to the user that both `.local/history_snapshot.json` and `rules/user_profile.local.md` are local-only and ignored by Git.
 
 ---
@@ -66,7 +72,7 @@ Because the user can invoke this skill from **any** workspace, always resolve `<
 
 1. Read `<PLUGIN_ROOT>/rules/user_profile.local.md` if it exists; otherwise use [user_profile.example.md](../../examples/user_profile.example.md) as the structural reference.
 2. Convert the user's request into a crisp, deterministic rule (`Trigger -> Action`, noting whether the action runs immediately or asks confirmation first).
-3. If the user's instruction is already explicit and unambiguous, write/update `<PLUGIN_ROOT>/rules/user_profile.local.md` directly (plain Markdown, no frontmatter) and show the exact rule added or updated; if ambiguous, ask one clarifying question first.
+3. If the user's instruction is already explicit and unambiguous, write/update `<PLUGIN_ROOT>/rules/user_profile.local.md` directly (preserving the `trigger: always_on` frontmatter) and show the exact rule added or updated; if ambiguous, ask one clarifying question first.
 4. Prune redundant wording so `rules/user_profile.local.md` stays compact (`<350–400 tokens`).
 
 ---
@@ -81,5 +87,5 @@ Because the user can invoke this skill from **any** workspace, always resolve `<
 ## Guardrails
 
 - **Never overwrite `rules/AGENTS.md`** with personal user preferences; keep `rules/AGENTS.md` universal so `git pull` updates stay conflict-free.
-- **No YAML frontmatter in `rules/user_profile.local.md`:** Plugin rule files in `rules/` are plain Markdown merged directly into the active rule set.
+- **Always include `trigger: always_on` frontmatter in `rules/user_profile.local.md`:** Only `AGENTS.md` / `GEMINI.md` get implicit always-on loading without frontmatter; sibling `.md` files in `rules/` require `trigger: always_on` in YAML frontmatter to be injected into `<user_rules>` on Turn 1.
 - **Privacy First:** Never copy raw credentials, tokens, or sensitive personal identifiers from conversation logs into `rules/user_profile.local.md`.
