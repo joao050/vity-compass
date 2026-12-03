@@ -149,17 +149,26 @@ function main() {
 
   const dirs = fs.readdirSync(opts.brainRoot, { withFileTypes: true }).filter((d) => d.isDirectory());
   let candidates = [];
+  let skippedInaccessibleDirs = 0;
 
   for (const dir of dirs) {
     const convPath = path.join(opts.brainRoot, dir.name);
+    let files = [];
+    try {
+      files = fs.readdirSync(convPath);
+    } catch (err) {
+      if (err && (err.code === "EPERM" || err.code === "EACCES")) {
+        skippedInaccessibleDirs++;
+      }
+      continue;
+    }
+
     const transcriptPath = path.join(convPath, ".system_generated", "logs", "transcript.jsonl");
     if (!fs.existsSync(transcriptPath)) continue;
 
     let stat;
-    let files = [];
     try {
       stat = fs.statSync(transcriptPath);
-      files = fs.readdirSync(convPath);
     } catch {
       continue;
     }
@@ -200,6 +209,7 @@ function main() {
       sinceDate: opts.sinceDate ? opts.sinceDate.toISOString() : null,
       totalEligibleConversations: totalEligible,
       analyzedConversations: conversations.length,
+      skippedInaccessibleDirs,
     },
     metrics: {
       totalUserTurns: totalTurns,
@@ -214,8 +224,13 @@ function main() {
   fs.mkdirSync(path.dirname(opts.outPath), { recursive: true });
   fs.writeFileSync(opts.outPath, JSON.stringify(report, null, 2));
 
+  const sandboxNote =
+    skippedInaccessibleDirs > 0
+      ? ` (note: ${skippedInaccessibleDirs} sibling brain dirs were hidden by sandbox; re-run outside sandbox for full history)`
+      : "";
+
   console.log(
-    `[vity-compass] Analyzed ${conversations.length}/${totalEligible} local conversations -> ${opts.outPath}`
+    `[vity-compass] Analyzed ${conversations.length}/${totalEligible} local conversations -> ${opts.outPath}${sandboxNote}`
   );
 }
 
