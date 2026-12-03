@@ -1,3 +1,8 @@
+---
+trigger: always_on
+description: Personal calibrated routing profile for Vity Compass.
+---
+
 # Personal Compass Profile (Example Template / Modelo de Exemplo)
 
 <!--

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- ~11% outer margin (14..114) with high-contrast badge readable on both dark and light UI themes -->
+  <defs>
+    <linearGradient id="bgGrad" x1="18" y1="18" x2="110" y2="110" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+    <linearGradient id="ringGrad" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer Dial -->
+  <circle cx="64" cy="64" r="48" fill="url(#bgGrad)" stroke="url(#ringGrad)" stroke-width="4" />
+  <circle cx="64" cy="64" r="39" stroke="#94A3B8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4" />
+
+  <!-- Cardinal Ticks -->
+  <line x1="64" y1="21" x2="64" y2="27" stroke="#F8FAFC" stroke-width="2.5" stroke-linecap="round" />
+  <line x1="64" y1="101" x2="64" y2="107" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <line x1="21" y1="64" x2="27" y2="64" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <line x1="101" y1="64" x2="107" y2="64" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+
+  <!-- Subtle Star Crosshair -->
+  <polygon points="64,34 69,59 94,64 69,69 64,94 59,69 34,64 59,59" fill="#38BDF8" fill-opacity="0.16" />
+
+  <!-- Compass Needle (Tilted NE-SW for dynamic motion) -->
+  <g transform="rotate(35 64 64)">
+    <!-- North Tip (Warm Amber/Coral) -->
+    <polygon points="64,26 73,64 64,58 55,64" fill="#F59E0B" />
+    <polygon points="64,26 73,64 64,58" fill="#FBBF24" />
+    <!-- South Tail (Cool Teal/Cyan) -->
+    <polygon points="64,102 73,64 64,70 55,64" fill="#2DD4BF" />
+    <polygon points="64,102 55,64 64,70" fill="#0D9488" />
+  </g>
+
+  <!-- Center Pivot -->
+  <circle cx="64" cy="64" r="6" fill="#0F172A" stroke="#F8FAFC" stroke-width="2.5" />
+  <circle cx="64" cy="64" r="2.2" fill="#2DD4BF" />
+</svg>

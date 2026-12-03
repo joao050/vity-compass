@@ -12,35 +12,49 @@ Most developers naturally express what they want by describing the *problem*, ra
 
 ### ✨ Architecture: Universal Core + Personal Adaptation
 
-1. **Layer 1 — Universal Core (`rules/AGENTS.md` · *ships with the repo*):**
+1. **Layer 1 — Universal Core ([`rules/AGENTS.md`](rules/AGENTS.md) · *ships with the repo*):**
    - Works **out of the box** immediately after installation—even before running any calibration.
-   - **Skill-aware & fallback-safe:** Dynamically routes to specialized installed skills when available (such as architecture interviews, spec generation, TDD slices, or security audits) and falls back cleanly to built-in Antigravity workflows and slash commands when third-party skills are not installed.
-   - **Persona-neutral & token-lean:** Respects whatever global agent persona you already use and stays ultra-compact to preserve your context window.
+   - **Skill-aware & fallback-safe:** Dynamically routes to specialized installed skills when available (architecture interviews, spec generation, TDD slices, or security audits) and falls back cleanly to built-in Antigravity workflows and slash commands when third-party skills are not installed.
+   - **Human control on heavy routes:** Exploratory routes engage smoothly with a Pre-Code Gate, while heavy/mutating workflows ask for a quick 1-line confirmation before launching.
+   - **Persona-neutral & token-lean:** Respects whatever global agent persona you already use (~640 tokens) and shows a discreet `🧭 Compass: <route>` indicator only when a specific workflow route activates.
 
-2. **Layer 2 — Living User Profile (`rules/user_profile.local.md` · *gitignored, machine-local*):**
-   - **Initial calibration at your own pace:** Upon installation, ask the `compass` skill to inspect a percentage or subset of your own local conversations (e.g., `30%`, `50%`, `100%`, or your `last 20` sessions) via `scripts/calibrate-history.cjs`.
-   - **Continuous recalibration:** Re-run calibration anytime (`--since YYYY-MM-DD` or `--last N`) as your workflow habits evolve.
-   - **Custom personal cases:** Add your own explicit triggers in plain language (e.g., *"Whenever I mention staging deploy, run our migration checklist first"*), stored locally in `rules/user_profile.local.md` so `git pull` never overwrites your setup and `git push` never leaks personal data.
+2. **Layer 2 — Living User Profile (`rules/user_profile.local.md` + [`skills/compass/SKILL.md`](skills/compass/SKILL.md) · *local-only*):**
+   - **Initial calibration at your own pace:** Ask the agent in plain language to inspect a percentage or subset of your own local conversations (e.g., `30%`, `50%`, `100%`, or your `last 20` sessions).
+   - **Continuous recalibration:** Re-run calibration anytime (`last 15` or `since YYYY-MM-DD`) as your habits evolve.
+   - **Custom personal cases:** Add your own triggers directly in chat (e.g., *"Add a custom trigger to my compass: whenever I mention staging deploy, run our migration checklist first"*). Everything lives in `rules/user_profile.local.md` (gitignored), so `git pull` never overwrites your setup and `git push` never leaks personal data.
+
+### 🚀 Installation
+
+**Option A — Global Plugins Folder (Zero Config, Recommended):**
+```bash
+git clone https://github.com/joao050/vity-compass.git ~/.gemini/config/plugins/vity-compass
+```
+Antigravity discovers and enables `~/.gemini/config/plugins/vity-compass` automatically.
+
+**Option B — Custom Directory via `~/.gemini/config/plugins.json`:**
+Clone anywhere (e.g., `~/dev/vity-compass`) and add its parent directory to `~/.gemini/config/plugins.json`:
+```json
+{
+  "entries": [
+    {
+      "path": "~/dev",
+      "include_only": ["vity-compass"]
+    }
+  ]
+}
+```
+
+### 💬 Usage Examples (In Chat)
+
+- **Calibrate on install:** *"Calibrate Vity Compass using 30% of my local conversations"*
+- **Recalibrate later:** *"Recalibrate my compass profile from my last 15 sessions"*
+- **Add your own trigger:** *"Add a personal case to my compass: whenever I open a release PR, ask before running a diff security check"*
+- **Ask explicitly:** *"Which workflow or skill fits what I am about to build?"*
 
 ### 🔒 Privacy by Design
 
-- **100% Offline Analysis:** `scripts/calibrate-history.cjs` reads `~/.gemini/antigravity/brain` locally on your machine with zero network calls.
+- **100% Offline Analysis:** [`scripts/calibrate-history.cjs`](scripts/calibrate-history.cjs) reads `~/.gemini/antigravity/brain` locally on your machine with zero network calls.
 - **Strict Git Boundary:** `.local/` snapshots and `rules/*.local.md` personal profiles are ignored by `.gitignore` out of the box. See [`examples/user_profile.example.md`](examples/user_profile.example.md) for a safe reference template.
-
-### 🛠️ Quick Calibration Preview (CLI)
-
-```bash
-# Inspect an evenly spaced 30% sample of your local conversations
-node scripts/calibrate-history.cjs --sample 30%
-
-# Inspect only your 15 most recent conversations
-node scripts/calibrate-history.cjs --last 15
-
-# Inspect conversations updated since a specific date
-node scripts/calibrate-history.cjs --since 2026-11-01
-```
-
-> **Project Status:** Active development — Repository foundation, privacy boundaries, and local history sampler are live; the universal routing engine (`plugin.json`, `rules/AGENTS.md`) and interactive `compass` skill (`skills/compass/SKILL.md`) are landing next.
 
 ---
 
@@ -52,35 +66,49 @@ Na prática do dia a dia, a maioria das pessoas se expressa descrevendo o **prob
 
 ### ✨ Arquitetura: Motor Universal + Adaptação Pessoal
 
-1. **Camada 1 — Motor Universal (`rules/AGENTS.md` · *versionado no repositório*):**
+1. **Camada 1 — Motor Universal ([`rules/AGENTS.md`](rules/AGENTS.md) · *versionado no repositório*):**
    - Funciona **imediatamente após instalar**, mesmo sem nenhuma calibragem prévia.
    - **Consciente do ambiente (com fallback seguro):** Detecta quais skills você tem instaladas na sua máquina (entrevista de domínio, geração de specs, fatias TDD, auditoria de segurança etc.) e, caso não estejam presentes, faz *fallback* limpo para os comandos e recursos nativos do Antigravity.
-   - **Neutro de persona e econômico em tokens:** Soma-se naturalmente à personalidade global que você já utiliza (ou ao agente padrão), ocupando o mínimo possível do orçamento de regras.
+   - **Controle humano em rotas pesadas:** Rotas exploratórias entram de forma fluida com Trava Pré-Código, enquanto fluxos pesados pedem confirmação rápida em 1 linha antes de disparar.
+   - **Neutro de persona e econômico em tokens:** Soma-se naturalmente à personalidade global que você já utiliza (~640 tokens) e exibe `🧭 Compass: <route>` apenas quando uma rota específica entra em ação.
 
-2. **Camada 2 — Perfil Vivo do Usuário (`rules/user_profile.local.md` · *apenas local, no `.gitignore`*):**
-   - **Calibragem inicial sob medida:** Ao instalar, você pode pedir para checar uma porcentagem das suas próprias conversas locais (ex.: `30%`, `50%`, `100%` ou as `últimas 20`) usando `scripts/calibrate-history.cjs`.
-   - **Recalibragem ao longo do tempo:** Rode uma nova checagem quando quiser (`--since AAAA-MM-DD` ou `--last N`) conforme seus hábitos evoluírem.
-   - **Adição dos seus próprios casos:** Ensine atalhos e gatilhos pessoais direto pela conversa (ex.: *"Sempre que eu falar 'subir para homologação', execute antes o checklist X"*). Tudo fica salvo em `rules/user_profile.local.md`, protegido contra conflitos em `git pull` e sem jamais subir dados pessoais para o GitHub.
+2. **Camada 2 — Perfil Vivo do Usuário (`rules/user_profile.local.md` + [`skills/compass/SKILL.md`](skills/compass/SKILL.md) · *apenas local*):**
+   - **Calibragem inicial sob medida:** Ao instalar, peça em linguagem natural para checar uma porcentagem das suas próprias conversas locais (ex.: `30%`, `50%`, `100%` ou as `últimas 20`).
+   - **Recalibragem ao longo do tempo:** Rode uma nova checagem quando quiser (`últimas 15` ou `desde AAAA-MM-DD`) conforme seus hábitos evoluírem.
+   - **Adição dos seus próprios casos:** Ensine atalhos e gatilhos pessoais direto pelo chat (ex.: *"Adicione um caso no meu compass: sempre que eu falar 'subir para homologação', execute antes o checklist X"*). Tudo fica salvo localmente em `rules/user_profile.local.md` (ignorado no Git), protegido contra conflitos em `git pull` e sem jamais subir dados pessoais para o GitHub.
+
+### 🚀 Instalação
+
+**Opção A — Pasta Global de Plugins (Zero Configuração, Recomendado):**
+```bash
+git clone https://github.com/joao050/vity-compass.git ~/.gemini/config/plugins/vity-compass
+```
+O Antigravity descobre e ativa `~/.gemini/config/plugins/vity-compass` automaticamente.
+
+**Opção B — Diretório Customizado via `~/.gemini/config/plugins.json`:**
+Clone onde preferir (ex.: `~/projetos/vity-compass`) e aponte o diretório-pai em `~/.gemini/config/plugins.json`:
+```json
+{
+  "entries": [
+    {
+      "path": "~/projetos",
+      "include_only": ["vity-compass"]
+    }
+  ]
+}
+```
+
+### 💬 Exemplos de Uso (Direto no Chat)
+
+- **Calibrar na instalação:** *"Calibre o Vity Compass analisando 30% das minhas conversas locais"*
+- **Recalibrar depois:** *"Recalibre meu perfil do compass com base nas minhas últimas 15 conversas"*
+- **Adicionar caso próprio:** *"Adicione um caso pessoal no meu compass: sempre que eu abrir PR de release, pergunte antes de rodar revisão de segurança no diff"*
+- **Consultar fluxo ideal:** *"Qual fluxo ou skill faz mais sentido para o que vou construir agora?"*
 
 ### 🔒 Privacidade desde a Fundação
 
-- **Análise 100% Offline:** O utilitário `scripts/calibrate-history.cjs` lê `~/.gemini/antigravity/brain` localmente na sua máquina, sem qualquer chamada externa.
+- **Análise 100% Offline:** O utilitário [`scripts/calibrate-history.cjs`](scripts/calibrate-history.cjs) lê `~/.gemini/antigravity/brain` localmente na sua máquina, sem qualquer chamada externa.
 - **Fronteira Estrita no Git:** Relatórios em `.local/` e perfis em `rules/*.local.md` já vêm bloqueados no `.gitignore`. Confira [`examples/user_profile.example.md`](examples/user_profile.example.md) como modelo de referência.
-
-### 🛠️ Exemplo Rápido do Amostrador Local (CLI)
-
-```bash
-# Analisar uma amostra distribuída de 30% das suas conversas locais
-node scripts/calibrate-history.cjs --sample 30%
-
-# Analisar apenas as 15 conversas mais recentes
-node scripts/calibrate-history.cjs --last 15
-
-# Analisar conversas a partir de uma data específica
-node scripts/calibrate-history.cjs --since 2026-11-01
-```
-
-> **Status do Projeto:** Em construção ativa — Fundação limpa do repositório, fronteiras de privacidade e amostrador de histórico local concluídos; o motor universal (`plugin.json`, `rules/AGENTS.md`) e a skill interativa (`skills/compass/SKILL.md`) entram nas próximas entregas.
 
 ---
 

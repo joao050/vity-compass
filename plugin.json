@@ -1,0 +1,17 @@
+{
+  "name": "vity-compass",
+  "displayName": "Vity Compass",
+  "version": "0.1.0",
+  "description": "Intent router and adaptive workflow compass that maps natural-language requests to the right skills and slash commands from Turn 1, with offline local history calibration.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "João Victor Monteiro de Sousa",
+    "url": "https://github.com/joao050"
+  },
+  "repository": "https://github.com/joao050/vity-compass",
+  "suggestedPrompts": [
+    "Calibrate Vity Compass using a 30% sample of my local conversations",
+    "Add a custom personal trigger to my local compass profile",
+    "Which workflow or skill fits what I am about to build?"
+  ]
+}
