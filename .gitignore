@@ -1,5 +1,6 @@
-# Dependencies & Runtime
+# Dependencies, Build Artifacts & Runtime
 node_modules/
+dist/
 .env
 *.log
 
