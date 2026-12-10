@@ -44,6 +44,8 @@ Clone anywhere (e.g., `~/dev/vity-compass`) and add its parent directory to `~/.
 }
 ```
 
+> **Standalone Skill Showcase (Agensi.io):** Prefer to try or inspect the standalone on-demand `compass` skill first? Check out the official free (MIT) listing on [**Agensi.io**](https://www.agensi.io/skills/vity-compass-adaptive-workflow-for-antigravity) *(for always-on Turn-1 passive routing via `rules/AGENTS.md`, install the full Antigravity plugin above)*.
+
 ### 💬 Usage Examples (In Chat)
 
 - **Calibrate on install:** *"Calibrate Vity Compass using 30% of my local conversations"*
@@ -97,6 +99,8 @@ Clone onde preferir (ex.: `~/projetos/vity-compass`) e aponte o diretório-pai e
   ]
 }
 ```
+
+> **Vitrine da Skill Avulsa (Agensi.io):** Quer experimentar ou inspecionar primeiro apenas a skill sob demanda `compass`? Confira a vitrine oficial gratuita (MIT) na [**Agensi.io**](https://www.agensi.io/skills/vity-compass-adaptive-workflow-for-antigravity) *(para contar com o roteamento passivo desde o Turno 1 via `rules/AGENTS.md`, instale o plugin completo acima)*.
 
 ### 💬 Exemplos de Uso (Direto no Chat)
 
